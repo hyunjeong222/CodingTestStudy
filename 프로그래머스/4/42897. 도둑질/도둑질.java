@@ -6,35 +6,24 @@ class Solution {
         
         int ans = 0;
 
-        int[] dp = new int[len+1];
-        dp[0] = money[0];
+        int[] dp1 = new int[len]; // 첫 집 텀
+        int[] dp2 = new int[len]; // 첫 집 안 텀
+
+        dp1[0] = money[0];
         // 집이 두 개만 있을 땐 큰 집을 턴다
-        dp[1] = Math.max(dp[0], dp[1]);
+        dp1[1] = Math.max(dp1[0], money[1]);
 
-        // 첫 집을 털 경우 (마지막 집 X)
-        for (int i = 2; i < len-1; i++) {
-            dp[i] = Math.max(dp[i-1], dp[i-2]+money[i]);
-        }
-
-        int[] dp2 = new int[len+1];
         dp2[0] = 0;
         dp2[1] = money[1];
 
-        // 마지막 집을 털 경우 (첫 집 X)
         for (int i = 2; i < len; i++) {
+            // 현재 집을 털지 않는 경우 vs 현재 집을 터는 경우
+            dp1[i] = Math.max(dp1[i-1], dp1[i-2]+money[i]);
             dp2[i] = Math.max(dp2[i-1], dp2[i-2]+money[i]);
         }
 
-        int first = 0;
-        for (int i : dp) {
-            first = Math.max(first, i);
-        }
-        int second = 0;
-        for (int i : dp2) {
-            second = Math.max(second, i);
-        }
-
-        ans = Math.max(first, second);
+        // 첫 집을 터는 경우, 마지막 집은 못터니까 dpO[len-2]까지만 가능
+        ans = Math.max(dp1[len-2], dp2[len-1]);
         
         return ans;
     }
