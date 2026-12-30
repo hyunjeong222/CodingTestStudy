@@ -21,20 +21,23 @@ public class Main {
 
         int cnt = 0;
         for (int i = n-1; i > 0; i--) {
-            for (int j = 0; j < n-1; j++) {
+            boolean flag = false;
+            for (int j = 0; j < i; j++) {
                 if (A[j] > A[j+1]) {
-                    int tmp = A[j+1];
-                    A[j+1] = A[j];
-                    A[j] = tmp;
+                    int max = A[j]; int min = A[j+1];
+                    A[j] = min; A[j+1] = max;
+                    flag = true;
                     // System.out.println(Arrays.toString(A));
 
                     if (++cnt == k) {
-                        sb.append(Math.min(tmp, A[j+1])).append(" ").append(Math.max(tmp, A[j+1])).append("\n");
+                        sb.append(min).append(" ").append(max).append("\n");
                         System.out.println(sb.toString());
                         return;
                     }
                 }
             }
+
+            if (!flag) break;
         }
 
         System.out.println(-1);
